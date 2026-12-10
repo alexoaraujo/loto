@@ -1,0 +1,129 @@
+BODY {
+	 background-color:#FFFFFF;
+	 margin-left:0;
+	 margin-top:0;
+     font-family:VERDANA;
+     font-size:10px ;
+	 color:#000000;
+	}
+.titulo {
+        height:17;
+		color:#FFFFFF;
+	    background-color:#EF8608;
+		font-family:VERDANA;
+		font-weight:bold;
+		font-size:12 px;
+		 }
+		 
+.tituloInfo {
+	   height:17;
+       color:#FFFFFF;
+	   background-color:#EF8608;
+	   font-family:VERDANA;
+	   font-weight:bold;
+	   font-size:10px ;
+	   text-align:center;
+	   vertical-align:middle;
+  	  }
+.info {
+       height:17;
+       color:#990000;
+	   background-color:#FFBE39;
+	   font-family:VERDANA;
+	   font-weight:bold;
+	   font-size:10 px;
+	   text-align:center;
+	   vertical-align:middle;
+  	  }
+
+.infotopo {
+       height:17;
+       color:#FFCC00;
+	   background-color:#000000;
+	   font-family:VERDANA;
+	   font-weight: normal;
+	   font-size:10 px;
+	   text-align:center;
+	   vertical-align:middle;
+  	  }
+
+
+.infoNegrito {
+       height:17;
+       color:#A51429;
+	   background-color:#FFBE39;
+	   font-family:VERDANA;
+	   font-weight:bold;
+	   font-size:10 px;
+	   text-align:center;
+	   vertical-align:middle;
+  	  }
+
+.infoNegritotopo {
+       height:17;
+       color:#FFCC00;
+	   background-color:#000000;
+	   font-family:VERDANA;
+	   font-weight:bold;
+	   font-size:11 px;
+	   text-align:center;
+	   vertical-align:middle;
+  	  }
+	  
+.areacentral{
+      position:absolute;
+	  left=140;
+	  top= 62;
+	  width=340;
+	  height=340;
+	}
+.links {
+       color:#990000;
+	   font-family:VERDANA;
+	   font-weight:bold;
+	   font-size:10 px;
+	   vertical-align:middle;
+	   text-align:left;
+}
+
+.linkstopo {
+       color:#FFFFFF;
+	   font-family:VERDANA;
+	   font-weight:bold;
+	   font-size:10 px;
+	   vertical-align:middle;
+	   text-align:left;
+}
+
+.painel{
+	   color:#FFFFFF;
+	   background-color:#CCCCCC;
+	   font-family:VERDANA;
+	   font-weight:bold;
+	   font-size:10 px;
+	   text-align:center;
+	   table-layout:fixed;
+	}
+	
+.bolaFaltante
+{	
+       color:#990000;
+	   font-family:VERDANA;
+	   font-weight:normal;
+	   font-size:11 px;
+	   text-align:center;
+	   vertical-align:middle;
+}
+
+
+.infoQtCartela {
+       color:#000099;
+	   font-family:VERDANA;
+	   font-weight:bold;
+	   font-size:10px ;
+	   text-align:center;
+	   vertical-align:middle;
+  	  }
+
+
+.Propaganda { height:17; color:#FFCC00; background-color:#000000; font-family:VERDANA; font-weight:normal; font-size:12px; text-align:center; vertical-align:middle; }

@@ -1,0 +1,7 @@
+# Flash Remoting MX for .NET  -  Configuration File
+# Each configuration property should begin on a new line using a key = value format.
+#
+SN=FRD100-06412-07223-07704
+IP=192.168.100.1
+Log Level=Error
+Log File Size=1048576

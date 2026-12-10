@@ -1,0 +1,83 @@
+<script language=vbscript runat=server>
+
+
+SUB Application_OnStart
+	Dim obj
+	Set obj = Server.CreateObject("ConfSite.clsConfSite")
+	obj.ID_Site = "lotogames"
+	
+	dim N
+	For N = 1 to obj.TotCampo
+	    Application(obj.NomeCampo(N)) = obj.ConteudoCampo(N)
+	Next
+
+	Application("BD_VideoBingo") = "NOT_OK"
+END SUB
+'============================================================================
+
+
+SUB Session_OnStart
+	Set Session("Login") = Server.CreateObject("Bingo.Login")
+Set Session("LoginVBGO") = Server.CreateObject("VideoBingo.Login")
+
+	Dim Conexao
+	Set Conexao = Server.CreateObject("ADODB.Connection")
+	Conexao.Open Application("ConnectionString")
+
+	Dim rs
+	Set rs = Server.Createobject("ADODB.Recordset")
+	Set rs.ActiveConnection = Conexao
+	rs.CursorType = 0 'ForwardOnly
+	rs.LockType = 1 'ReadOnly
+	rs.open "Select * From Param Where Cd_Franquia = " & Application("Cd_Franquia")
+
+	dim SelStr
+	If rs.EOF Then 
+	   Conexao.Execute("INSERT INTO Param (Cd_Franquia, TOTVisitas) VALUES (" & Application("CD_Franquia") & ", 51)")
+	   Application("TotVisitas") = 51
+        Else
+	   SelStr = "UPDATE Param SET TOTVisitas = " 
+	   SelStr = SelStr & (rs("TotVisitas").value + 1)
+	   SelStr = SelStr & " WHERE Cd_Franquia = " & Application("Cd_Franquia")
+	   Conexao.Execute(SelStr)
+
+	   Application("TotVisitas") = rs("TotVisitas").value + 1
+	End If
+	rs.Close
+	Set rs = Nothing
+	
+	Session("ID_Sessao") = Application("TotVisitas")
+
+	Dim bc
+	Set bc = Server.CreateObject("MSWC.BrowserType")
+	Session("Browser") = bc.browser
+	Session("Browser_Versao") = bc.version
+	set bc = nothing
+	
+	Dim IP
+	IP = request.servervariables("Remote_Addr")
+	Session("IP") = IP
+
+	dim Dt, Hr
+	Dt = Month(Date()) & "/" & Day(Date()) & "/" & Year(Date()) 
+	Hr = Time()
+	SelStr =  "INSERT INTO Estatisticas (ID_Sessao, "
+	SelStr = SelStr & "Dt_Acesso, Hr_Acesso, IP, Navegador, Cd_Franquia) "
+	SelStr = SelStr & "VALUES (" & Session("ID_Sessao") & ", "
+	SelStr = SelStr & "convert(char(10),GETDATE(),101), "
+	SelStr = SelStr & "convert(char(8),GETDATE(),14), '" & IP 
+	SelStr = SelStr & "', '" & Session("Browser") & " " 
+	SelStr = SelStr & Session("Browser_Versao") &  "', "
+	SelStr = SelStr & Application("Cd_Franquia") & ")"
+	Session("Str") = SelStr
+	Conexao.Execute(SelStr)
+
+	Conexao.Close
+	Set Conexao = Nothing
+END SUB
+'============================================================================
+SUB Session_OnEnd
+
+END SUB
+
+</script>

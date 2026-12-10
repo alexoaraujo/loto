@@ -1,0 +1,174 @@
+<html>
+<head>
+<title>Boleto Banc&aacute;rio (by Meta Sistemas)</title>
+<style type="text/css">
+.dadosnormal {  font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 8pt; font-style: normal; line-height: normal; vertical-align: middle}
+
+.dadosnormalcenter { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 8pt; font-style: normal; line-height: normal; vertical-align: middle ; text-align: center}
+
+.dadosnormalcenterneg { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 8pt; font-style: normal; line-height: normal; vertical-align: middle ; text-align: center ; font-weight: bold}
+
+.dadosnormalright { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 8pt; font-style: normal; line-height: normal; vertical-align: middle ; text-align: right}
+
+.dadosnormalrightneg { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 8pt; font-style: normal; line-height: normal; vertical-align: middle ; text-align: right ; font-weight: bold}
+
+.dadosnormaltopo {  font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 8pt; font-style: normal; line-height: normal; vertical-align: top}
+
+.dadossacado {  font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 9px; font-style: normal; font-weight: bold; vertical-align: top}
+
+.titulo {  font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 7px; font-style: normal; vertical-align: top}
+
+.tituloneg {  font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 7px; font-style: normal; font-weight: bold; vertical-align: top}
+
+.titmensagem {  font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 12px; font-style: normal; font-weight: bold; text-align: center ; vertical-align: middle}
+
+.mensagem {  font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 10px; font-style: normal; vertical-align: middle}
+
+.numbanco {font-family: Arial, Helvetica, sans-serif; font-size: 18 px; font-style: normal; font-weight: bold; text-align: center; vertical-align: center }
+
+.ldigitavel {  font-family: Arial, Helvetica, sans-serif; font-size: 14px; text-align: right; font-weight: bold}
+</style>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+</head>
+
+<body bgcolor="#ffffff" leftmargin="0" topmargin="0" background=BoletoWeb.ASP?WCI=HSBC_Bingo&amp;WCE=Body1&amp;WCU>
+<span class="titulo"></span> <span class="dadosnormalcenterneg"></span> <span class="dadosnormalcenter"></span> 
+<span class="dadosnormal"></span> <span class="tituloInfo"></span> <span class="titulo"></span> 
+<span class="normal"></span> <span class="dadosnormal"></span>
+<div id="FichaCompensacao" style="Z-INDEX: 2; LEFT: 10px; WIDTH: 648px; POSITION: absolute; TOP: 460px; HEIGHT: 395px"> 
+  <div id="FundoFichaComp" style="Z-INDEX: 31; LEFT: 0px; WIDTH: 200px; POSITION: absolute; TOP: 0px; HEIGHT: 115px"><IMG height=392 src="images/Fundo_FichaComp.gif" width=647></div>
+  <div id="CodBarras" style="Z-INDEX: 33; LEFT: 3px; WIDTH: 406px; POSITION: absolute; TOP: 318px; HEIGHT: 51px">
+  </div>
+  <div id="LogoBanco" style="Z-INDEX: 34; LEFT: 3px; WIDTH: 114px; POSITION: absolute; TOP: 10px; HEIGHT: 26px"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><b><IMG height=28 src="LogoBanco/Logo_HSBC.gif" width=92> 
+    </b></font></div>
+  <div id="DadosFichaComp" style="Z-INDEX: 32; LEFT: 0px; WIDTH: 648px; POSITION: absolute; TOP: 0px; HEIGHT: 316px">
+    <div id="FicTitAutenticacao" style="Z-INDEX: 3; LEFT: 390px; WIDTH: 255px; POSITION: absolute; TOP: 315px; HEIGHT: 12px" class="titulo"> 
+      <div align="right"><font size="1"><b>FICHA DE COMPENSAÇÃO</b></font><br>
+        AUTENTICAÇÃO MECÂNICA</div>
+    </div>
+    <div id="FicTitCarteira" style="Z-INDEX: 22; LEFT: 130px; WIDTH: 46px; POSITION: absolute; TOP: 115px; HEIGHT: 12px" class="titulo">Carteira</div>
+    <div id="LinhaDigitavel" style="Z-INDEX: 2; LEFT: 196px; WIDTH: 449px; POSITION: absolute; TOP: 16px; HEIGHT: 19px" class="ldigitavel">LinhaDigitavel 
+    </div>
+    <div id="FichaTitLocal" style="Z-INDEX: 4; LEFT: 3px; WIDTH: 115px; POSITION: absolute; TOP: 40px; HEIGHT: 12px" class="titulo">Local 
+      de Pagamento</div>
+    <div id="FicTitCedente" style="Z-INDEX: 5; LEFT: 4px; WIDTH: 63px; POSITION: absolute; TOP: 65px; HEIGHT: 12px" class="titulo">Cedente</div>
+    <div id="FicTitNumDoc" style="Z-INDEX: 8; LEFT: 131px; WIDTH: 92px; POSITION: absolute; TOP: 90px; HEIGHT: 12px" class="titulo">Nº 
+      do Documento</div>
+    <div id="FicTitDtDoc" style="Z-INDEX: 9; LEFT: 3px; WIDTH: 103px; POSITION: absolute; TOP: 90px; HEIGHT: 12px" class="titulo">Data 
+      do Documento</div>
+    <div id="FicTitVlTotal" style="Z-INDEX: 10; LEFT: 510px; WIDTH: 135px; POSITION: absolute; TOP: 240px; HEIGHT: 12px" class="titulo">(=) 
+      Valor Cobrado</div>
+    <div id="FicTitOutrosAcresc" style="Z-INDEX: 11; LEFT: 510px; WIDTH: 135px; POSITION: absolute; TOP: 215px; HEIGHT: 12px" class="titulo">(+) 
+      Outros Acréscimos</div>
+    <div id="FicTitMulta" style="Z-INDEX: 12; LEFT: 510px; WIDTH: 135px; POSITION: absolute; TOP: 190px; HEIGHT: 12px" class="titulo">(+) 
+      Mora/Multa </div>
+    <div id="FicTitOutrasDedu" style="Z-INDEX: 13; LEFT: 510px; WIDTH: 135px; POSITION: absolute; TOP: 165px; HEIGHT: 12px" class="titulo">(-) 
+      Outras Deduções</div>
+    <div id="FicTitDesconto" style="Z-INDEX: 14; LEFT: 510px; WIDTH: 135px; POSITION: absolute; TOP: 140px; HEIGHT: 12px" class="titulo">(-) 
+      Desconto/Abatimento </div>
+    <div id="FicTitVlDoc" style="Z-INDEX: 15; LEFT: 510px; WIDTH: 135px; POSITION: absolute; TOP: 115px; HEIGHT: 12px" class="titulo">(=) 
+      Valor do Documento</div>
+    <div id="FicTitNossoNum" style="Z-INDEX: 16; LEFT: 510px; WIDTH: 135px; POSITION: absolute; TOP: 90px; HEIGHT: 12px" class="titulo">Nosso 
+      Número </div>
+    <div id="FicTitAgCodCedente" style="Z-INDEX: 17; LEFT: 510px; WIDTH: 135px; POSITION: absolute; TOP: 65px; HEIGHT: 12px" class="titulo">Agência/Cód. 
+      Cedente</div>
+    <div id="FicTitDtVencto" style="Z-INDEX: 18; LEFT: 510px; WIDTH: 135px; POSITION: absolute; TOP: 40px; HEIGHT: 12px" class="titulo">Vencimento</div>
+    <div id="FicTitEspecieDoc" style="Z-INDEX: 6; LEFT: 257px; WIDTH: 60px; POSITION: absolute; TOP: 90px; HEIGHT: 12px" class="titulo">Espécie 
+      Doc. </div>
+    <div id="FicTitAceite" style="Z-INDEX: 19; LEFT: 320px; WIDTH: 48px; POSITION: absolute; TOP: 90px; HEIGHT: 12px" class="titulo">Aceite</div>
+    <div id="FicTitDtEmissao" style="Z-INDEX: 20; LEFT: 383px; WIDTH: 119px; POSITION: absolute; TOP: 90px; HEIGHT: 12px" class="titulo">Data 
+      do Processamento</div>
+    <div id="FicTitUsoBanco" style="Z-INDEX: 21; LEFT: 3px; WIDTH: 78px; POSITION: absolute; TOP: 115px; HEIGHT: 12px" class="titulo">Uso 
+      do Banco</div>
+    <div id="FicTitEspecie" style="Z-INDEX: 23; LEFT: 194px; WIDTH: 46px; POSITION: absolute; TOP: 115px; HEIGHT: 12px" class="titulo">Espéce</div>
+    <div id="FicTitQuant" style="Z-INDEX: 24; LEFT: 257px; WIDTH: 71px; POSITION: absolute; TOP: 115px; HEIGHT: 12px" class="titulo">Quantidade</div>
+    <div id="FicTitValor" style="Z-INDEX: 25; LEFT: 383px; WIDTH: 46px; POSITION: absolute; TOP: 115px; HEIGHT: 12px" class="titulo">Valor</div>
+    <div id="FicTitX" style="BORDER-RIGHT: #000000 1px; BORDER-TOP: #000000 1px; Z-INDEX: 26; LEFT: 376px; BACKGROUND-IMAGE: url(branco.gif); BORDER-LEFT: #000000 1px; WIDTH: 11px; BORDER-BOTTOM: #000000 1px; POSITION: absolute; TOP: 127px; HEIGHT: 9px; layer-background-image: url(branco.gif)" class="titulo"> 
+      <div align="center" style="BACKGROUND-COLOR: #ffffff; layer-background-color: #FFFFFF">X</div>
+    </div>
+    <div id="FitTitInstrucoes" style="Z-INDEX: 7; LEFT: 3px; WIDTH: 78px; POSITION: absolute; TOP: 141px; HEIGHT: 12px" class="titulo">Instruções:</div>
+    <div id="FicTitSacado" style="Z-INDEX: 27; LEFT: 3px; WIDTH: 47px; POSITION: absolute; TOP: 265px; HEIGHT: 12px" class="titulo">Sacado</div>
+    <div id="FicTitSacador" style="Z-INDEX: 28; LEFT: 3px; WIDTH: 86px; POSITION: absolute; TOP: 303px; HEIGHT: 12px" class="titulo">Sacador/Avalista</div>
+    <div id="FicLocal" style="Z-INDEX: 29; LEFT: 3px; WIDTH: 502px; POSITION: absolute; TOP: 49px; HEIGHT: 14px" class="dadosnormal">FicLocal</div>
+    <div id="FicCedente" style="Z-INDEX: 30; LEFT: 3px; WIDTH: 467px; POSITION: absolute; TOP: 74px; HEIGHT: 12px" class="dadosnormal">FicCedente</div>
+    <div id="FicDtDoc" style="Z-INDEX: 31; LEFT: 3px; WIDTH: 125px; POSITION: absolute; TOP: 99px; HEIGHT: 12px" class="dadosnormalcenter">DicDtDoc</div>
+    <div id="FicNumDoc" style="Z-INDEX: 32; LEFT: 130px; WIDTH: 125px; POSITION: absolute; TOP: 99px; HEIGHT: 12px" class="dadosnormalcenter">FicNumDoc</div>
+    <div id="FicEspecieDoc" style="Z-INDEX: 33; LEFT: 257px; WIDTH: 61px; POSITION: absolute; TOP: 99px; HEIGHT: 12px" class="dadosnormalcenter">FicEspecieDoc</div>
+    <div id="FicAceite" style="Z-INDEX: 34; LEFT: 320px; WIDTH: 62px; POSITION: absolute; TOP: 99px; HEIGHT: 12px" class="dadosnormalcenter">FicAceite</div>
+    <div id="FicDtEmissao" style="Z-INDEX: 35; LEFT: 383px; WIDTH: 125px; POSITION: absolute; TOP: 99px; HEIGHT: 12px" class="dadosnormalcenter">FicDtEmissao</div>
+    <div id="FicCarteira" style="Z-INDEX: 36; LEFT: 131px; WIDTH: 62px; POSITION: absolute; TOP: 124px; HEIGHT: 12px" class="dadosnormalcenter">FicCarteira</div>
+    <div id="FicEspecie" style="Z-INDEX: 37; LEFT: 193px; WIDTH: 62px; POSITION: absolute; TOP: 124px; HEIGHT: 12px" class="dadosnormalcenter">FicEspecie</div>
+    <div id="FicQuant" style="Z-INDEX: 38; LEFT: 261px; WIDTH: 116px; POSITION: absolute; TOP: 124px; HEIGHT: 12px" class="dadosnormalcenter">FicQuant</div>
+    <div id="FicValor" style="Z-INDEX: 39; LEFT: 391px; WIDTH: 115px; POSITION: absolute; TOP: 124px; HEIGHT: 12px" class="dadosnormalcenter">FicValor</div>
+    <div id="FicDtVencto" style="Z-INDEX: 40; LEFT: 510px; WIDTH: 135px; POSITION: absolute; TOP: 49px; HEIGHT: 12px" class="dadosnormalrightneg">FicDtVencto</div>
+    <div id="FicInstrucoes" style="Z-INDEX: 41; LEFT: 4px; WIDTH: 504px; POSITION: absolute; TOP: 155px; HEIGHT: 108px" class="dadosnormaltopo">FicInstrucoes</div>
+    <div id="FicAgCodCedente" style="Z-INDEX: 42; LEFT: 510px; WIDTH: 135px; POSITION: absolute; TOP: 74px; HEIGHT: 12px" class="dadosnormalright">FicAgCodCedente</div>
+    <div id="FicNossonum" style="Z-INDEX: 43; LEFT: 510px; WIDTH: 135px; POSITION: absolute; TOP: 99px; HEIGHT: 12px" class="dadosnormalright">FicNossonum</div>
+    <div id="FicVlDoc" style="Z-INDEX: 44; LEFT: 510px; WIDTH: 135px; POSITION: absolute; TOP: 124px; HEIGHT: 12px" class="dadosnormalrightneg">FicVlDoc</div>
+    <div id="FicDesconto" style="Z-INDEX: 45; LEFT: 510px; WIDTH: 135px; POSITION: absolute; TOP: 151px; HEIGHT: 12px" class="dadosnormalright">FicDesconto</div>
+    <div id="FicOutrasDeducoes" style="Z-INDEX: 46; LEFT: 510px; WIDTH: 135px; POSITION: absolute; TOP: 176px; HEIGHT: 12px" class="dadosnormalright">FicOutrasDeducoes</div>
+    <div id="FicMulta" style="Z-INDEX: 47; LEFT: 510px; WIDTH: 135px; POSITION: absolute; TOP: 200px; HEIGHT: 12px" class="dadosnormalright">FicMulta</div>
+    <div id="FicOutrosAcresc" style="Z-INDEX: 48; LEFT: 509px; WIDTH: 135px; POSITION: absolute; TOP: 225px; HEIGHT: 12px" class="dadosnormalright">FicOutrosAcresc</div>
+    <div id="FicVlTotal" style="Z-INDEX: 49; LEFT: 510px; WIDTH: 135px; POSITION: absolute; TOP: 251px; HEIGHT: 12px" class="dadosnormalrightneg">FicVlTotal</div>
+    <div id="FicDadosSacado" style="Z-INDEX: 50; LEFT: 52px; WIDTH: 457px; POSITION: absolute; TOP: 265px; HEIGHT: 36px" class="dadossacado">FicDadosSacado<br>
+    </div>
+    <div id="FicSacador" style="Z-INDEX: 51; LEFT: 92px; WIDTH: 417px; POSITION: absolute; TOP: 302px; HEIGHT: 12px" class="dadossacado">FicSacador</div>
+    <div id="FicNumBanco" style="Z-INDEX: 52; LEFT: 123px; WIDTH: 63px; POSITION: absolute; TOP: 15px; HEIGHT: 24px" class="numbanco"></div>
+    </div>
+  </div>
+  
+<div id="ReciboSacado" style="Z-INDEX: 3; LEFT: 10px; WIDTH: 640px; POSITION: absolute; TOP: 6px; HEIGHT: 440px"> 
+  <div id="Mensagem" style="Z-INDEX: 19; LEFT: 0px; WIDTH: 640px; POSITION: absolute; TOP: 105px; HEIGHT: 173px"> 
+    <div id="SacTitMensagem" style="Z-INDEX: 3; LEFT: 0px; WIDTH: 640px; POSITION: absolute; TOP: 0px; HEIGHT: 26px" class="titmensagem">Instruções 
+      para pagamento deste boleto</div>
+    <div id="SacMensagem" style="Z-INDEX: 2; LEFT: 0px; WIDTH: 640px; POSITION: absolute; TOP: 28px; HEIGHT: 142px" class="mensagem"> 
+      <ul>
+        <li><font face="Verdana, Arial, Helvetica, sans-serif" size="2">Imprimir 
+          em impressora tipo jato de tinta (ink jet) ou laser, em modo normal 
+          de impressão (não usar opção "rascunho")</font>
+        <li><font face="Verdana, Arial, Helvetica, sans-serif" size="2">Utilizar 
+          folha branca, tamanhos A4 (210x297 mm) ou Carta (216x279 mm)</font>
+        <li><font face="Verdana, Arial, Helvetica, sans-serif" size="2">Corte 
+          nas duas linhas indicadas. Não fure, dobre, amasse, rasure ou 
+          risque o código de barra</font></li>
+      </ul>
+    </div>
+  </div>
+  <div id="FundoReciboSacado" style="Z-INDEX: 16; LEFT: 0px; WIDTH: 622px; POSITION: absolute; TOP: 100px; HEIGHT: 276px"><IMG height=275 src="images/Boleto_Fundo.gif" width=640></div>
+  <div id="DadosReciboSacado" style="Z-INDEX: 17; LEFT: 0px; WIDTH: 640px; POSITION: absolute; TOP: 270px; HEIGHT: 115px"> 
+    <div id="SacTitNossonum" style="Z-INDEX: 11; LEFT: 247px; WIDTH: 110px; POSITION: absolute; TOP: 47px; HEIGHT: 8px" class="titulo">Nosso 
+      Número </div>
+    <div id="SacTitCedente" style="Z-INDEX: 19; LEFT: 3px; WIDTH: 96px; POSITION: absolute; TOP: 20px; HEIGHT: 8px" class="titulo">Cedente</div>
+    <div id="SacTitAgencia" style="Z-INDEX: 20; LEFT: 247px; WIDTH: 133px; POSITION: absolute; TOP: 20px; HEIGHT: 8px" class="titulo">Agência/Cod. 
+      Cedente </div>
+    <div id="SacAgencia" style="Z-INDEX: 10; LEFT: 247px; WIDTH: 154px; POSITION: absolute; TOP: 29px; HEIGHT: 16px" class="dadosnormalcenter">SacAgencia</div>
+    <div id="SacCedente" style="Z-INDEX: 12; LEFT: 3px; WIDTH: 242px; POSITION: absolute; TOP: 29px; HEIGHT: 16px" class="dadosnormal">SacCedente 
+    </div>
+    <div id="SacDtEmissao" style="Z-INDEX: 14; LEFT: 405px; WIDTH: 112px; POSITION: absolute; TOP: 29px; HEIGHT: 16px" class="dadosnormalcenter">SacDtEmissao 
+    </div>
+    <div id="SacSacado" style="Z-INDEX: 17; LEFT: 3px; WIDTH: 242px; POSITION: absolute; TOP: 56px; HEIGHT: 16px" class="dadosnormal">SacSacado</div>
+    <div id="SacValor" style="Z-INDEX: 15; LEFT: 521px; WIDTH: 117px; POSITION: absolute; TOP: 56px; HEIGHT: 16px" class="dadosnormalcenterneg">SacValor 
+    </div>
+    <div id="SacNossonum" style="Z-INDEX: 18; LEFT: 247px; WIDTH: 155px; POSITION: absolute; TOP: 56px; HEIGHT: 16px" class="dadosnormalcenter">SacNossonum 
+    </div>
+    <div id="SacNumDoc" style="Z-INDEX: 13; LEFT: 405px; WIDTH: 112px; POSITION: absolute; TOP: 56px; HEIGHT: 16px" class="dadosnormalcenter">SacNumDoc 
+    </div>
+    <div id="SacTitDtEmissao" style="Z-INDEX: 21; LEFT: 405px; WIDTH: 112px; POSITION: absolute; TOP: 20px; HEIGHT: 8px" class="titulo">Data 
+      Emissão </div>
+    <div id="SacDtVencto" style="Z-INDEX: 16; LEFT: 522px; WIDTH: 117px; POSITION: absolute; TOP: 29px; HEIGHT: 16px" class="dadosnormalcenterneg">SacDtVencto 
+    </div>
+    <div id="SacTitDtVencto" style="Z-INDEX: 22; LEFT: 522px; WIDTH: 118px; POSITION: absolute; TOP: 20px; HEIGHT: 8px" class="titulo">Vencimento</div>
+    <div id="SacTitSacado" style="Z-INDEX: 23; LEFT: 3px; WIDTH: 98px; POSITION: absolute; TOP: 47px; HEIGHT: 8px" class="titulo">Sacado</div>
+    <div id="SacTitNumDoc" style="Z-INDEX: 24; LEFT: 405px; WIDTH: 107px; POSITION: absolute; TOP: 47px; HEIGHT: 8px" class="titulo">Número 
+      Documento </div>
+    <div id="ScTitValor" style="Z-INDEX: 25; LEFT: 522px; WIDTH: 98px; POSITION: absolute; TOP: 47px; HEIGHT: 8px" class="titulo">Valor 
+      Documento </div>
+    <div id="SacTitAutenticacao" style="Z-INDEX: 26; LEFT: 404px; WIDTH: 236px; POSITION: absolute; TOP: 76px; HEIGHT: 12px" class="titulo"> 
+      <div align="right"> <font size="1"><b>RECIBO DO SACADO</b></font><br>
+        AUTENTICAÇÃO MECÂNICA</div>
+    </div>
+  </div>
+  <div id="Logotipo" style="Z-INDEX: 20; LEFT: 0px; WIDTH: 200px; POSITION: absolute; TOP: 0px; HEIGHT: 80px"><IMG height=80 src="images/LogoEmpresa.gif" width=230></div>
+</div>
+</body>
+</html>

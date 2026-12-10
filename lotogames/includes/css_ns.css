@@ -1,0 +1,152 @@
+a.linkverde { text-decoration: none; FONT-SIZE: 7pt; COLOR: #66FF00; FONT-FAMILY: verdana  }
+a.linkverde:hover { text-decoration: underline;   FONT-SIZE: 7pt; COLOR: #66FF00; FONT-FAMILY: verdana }
+
+a.linkpreto { text-decoration: none; FONT-SIZE: 9pt; COLOR: #000000; FONT-FAMILY: verdana  }
+a.linkpreto:hover { text-decoration: underline;   FONT-SIZE: 9pt; COLOR: #000000; FONT-FAMILY: verdana }
+
+a.linkverde2 { text-decoration: none; FONT-SIZE: 9pt; COLOR: #66FF00; FONT-FAMILY: verdana  }
+a.linkverde2:hover { text-decoration: underline;   FONT-SIZE: 9pt; COLOR: #66FF00; FONT-FAMILY: verdana }
+
+a.linkverdeescuro {	text-decoration: none;	FONT-SIZE: 8pt;	COLOR: #006633;	FONT-FAMILY: tahoma;	font-weight: bold;}
+a.linkverdeescuro:hover { text-decoration: underline;   FONT-SIZE: 8pt; COLOR: #006633; FONT-FAMILY: tahoma; font-weight: bold; }
+
+a.linkverdeescurogde {	text-decoration: none;	FONT-SIZE: 14px;	COLOR: #006633;	FONT-FAMILY: tahoma;	font-weight: bold;}
+a.linkverdeescurogde:hover { text-decoration: underline;   FONT-SIZE: 14px; COLOR: #006633; FONT-FAMILY: tahoma; font-weight: bold; }
+
+
+a.linkouro {	text-decoration: none;	FONT-SIZE: 8pt;	COLOR: #FFB200;	FONT-FAMILY: tahoma;	font-weight: bold;}
+a.linkouro:hover { text-decoration: underline;   FONT-SIZE: 8pt; COLOR: #FFB200; FONT-FAMILY: tahoma; font-weight: bold; }
+
+a.linkouropeq {	text-decoration: none;	FONT-SIZE: 10px;	COLOR: #FFB200;	FONT-FAMILY: tahoma;	font-weight: bold;}
+a.linkouropeq:hover { text-decoration: underline;   FONT-SIZE: 10px; COLOR: #FFB200; FONT-FAMILY: tahoma; font-weight: bold; }
+
+a.linkourogrande {	text-decoration: none;	FONT-SIZE: 9pt;	COLOR: #FFB200;	FONT-FAMILY: tahoma;	font-weight: bold;}
+a.linkourogrande:hover { text-decoration: underline;   FONT-SIZE: 9pt; COLOR: #FFB200; FONT-FAMILY: tahoma; font-weight: bold; }
+
+a.linkbranco {  text-decoration: none; FONT-SIZE: 9pt; COLOR: #ffffff; FONT-FAMILY: verdana}
+a.linkbranco:hover { text-decoration: underline;   FONT-SIZE: 9pt; COLOR: #ffffff; FONT-FAMILY: verdana }
+
+a.linkvermelho {
+	text-decoration: none;
+	FONT-SIZE: 8pt;
+	COLOR: #990000;
+	FONT-FAMILY: tahoma;
+	font-weight: bold;
+}
+a.linkvermelho:hover { text-decoration: underline;  FONT-SIZE: 8pt; COLOR: #CC0000; FONT-FAMILY: tahoma; font-weight: bold; }
+
+.pretong {
+	FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #000000; FONT-FAMILY: tahoma 
+}
+.branco {
+	FONT-SIZE: 8pt; COLOR: #ffffff; FONT-FAMILY: tahoma 
+}
+.branco2 {
+	FONT-SIZE: 9pt; COLOR: #ffffff; FONT-FAMILY: tahoma 
+}
+.ouro {
+	FONT-SIZE: 8pt; COLOR: #FFB200; FONT-FAMILY: tahoma 
+}
+
+.cinzang {
+	FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #767676; FONT-FAMILY: tahoma 
+}
+.cinzagrande {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; COLOR: #767676; FONT-FAMILY: tahoma 
+}
+.azulng {
+	FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #27476D; FONT-FAMILY: tahoma 
+}
+.azul {
+	FONT-SIZE: 8pt; COLOR: #27476D; FONT-FAMILY: tahoma 
+}
+.azul2 {
+	FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #7491B3; FONT-FAMILY: tahoma 
+}
+.preto {
+	 FONT-SIZE: 8pt; COLOR: #000000; FONT-FAMILY: verdana 
+}
+.preto2 {
+	 FONT-SIZE: 9pt; COLOR: #000000; FONT-FAMILY: verdana 
+}
+.cinza {
+	 FONT-SIZE: 8pt; COLOR: #767676; FONT-FAMILY: tahoma 
+}
+.vermelhong {
+	 FONT-SIZE: 9pt; COLOR: #CF253F; FONT-FAMILY: tahoma 
+}
+.pretogrande {
+	 FONT-WEIGHT: bold; FONT-SIZE: 14px; COLOR: #000000; FONT-FAMILY: tahoma 
+}
+.chamadacinza {
+	FONT-WEIGHT: bold;
+	FONT-SIZE: 10pt;
+	COLOR: #767676;
+	FONT-FAMILY: tahoma;
+}
+.chamadaazul {
+	FONT-WEIGHT: bold;
+	FONT-SIZE: 10pt;
+	COLOR: #0067CC;
+	FONT-FAMILY: tahoma;
+}
+
+
+
+.brancogrande {
+
+	 FONT-WEIGHT: bold; FONT-SIZE: 14px; COLOR: #FFFFFF; FONT-FAMILY: tahoma
+}
+.vermelhogrande {
+
+	 FONT-WEIGHT: bold; FONT-SIZE: 14px; COLOR: #990000; FONT-FAMILY: tahoma
+}
+.vermelho {
+
+
+	 FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #990000; FONT-FAMILY: tahoma
+}
+.ourong {
+	FONT-SIZE: 8pt;
+	COLOR: #FFB200;
+	FONT-FAMILY: tahoma;
+	font-weight: bold;
+
+}
+.ourodestacado {
+
+	FONT-SIZE: 10pt;
+	COLOR: #FFB200;
+	FONT-FAMILY: tahoma;
+	font-weight: bold;
+}
+.brancong {
+	FONT-SIZE: 11px;
+	COLOR: #ffffff;
+	FONT-FAMILY: Tahoma;
+	font-weight: bold;
+
+
+}
+.verde {
+
+	FONT-SIZE: 8pt; COLOR: #66FF00; FONT-FAMILY: tahoma
+}
+.pretoPeq {
+
+	FONT-SIZE: 8pt; COLOR: #000000; FONT-FAMILY: tahoma
+}
+.verdeescuro {
+	FONT-SIZE: 11px;
+	COLOR: #006600;
+	FONT-FAMILY: tahoma;
+	font-weight: bold;
+
+}
+.verdeescurogrande {
+
+	FONT-SIZE: 14px;
+	COLOR: #006633;
+	FONT-FAMILY: tahoma;
+	font-weight: bold;
+}

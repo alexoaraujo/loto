@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<XCOMPRESS  xmlns:dt="urn:schemas-microsoft-com:datatypes">
+	<VERSION>1.2.7218.1</VERSION>
+	<XMLVERSION>1</XMLVERSION>
+	<DATE>Wed Jan 28 10:20:32 2004</DATE>
+	<CONFIG>
+		<CONTENTTYPES>
+			<CONTENTTYPE>text/html</CONTENTTYPE>
+			<CONTENTTYPE>text/plain</CONTENTTYPE>
+			<CONTENTTYPE>text/text</CONTENTTYPE>
+			<CONTENTTYPE>text/xml</CONTENTTYPE>
+		</CONTENTTYPES>
+	</CONFIG>
+</XCOMPRESS>
