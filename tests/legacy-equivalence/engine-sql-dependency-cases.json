@@ -6,23 +6,23 @@
     {
       "id": "ENG-001",
       "area": "schema-contract",
-      "scenario": "Compare MDF JogoSorteio layout with DLL row-oriented query contract.",
-      "expected": "Do not certify compatibility until Cd_Jogo, BolaSorteada and Ordem are present or the exact DLL version is matched to another schema.",
-      "status": "BLOCKED_SCHEMA_MISMATCH"
+      "scenario": "Compare the earlier MDF catalog JogoSorteio layout with the DLL row-oriented query contract and the newly supplied dvVideoBingo.sql export.",
+      "expected": "dvVideoBingo.sql contains the row-oriented four-column contract; the earlier MDF catalog still requires a direct readback/version match.",
+      "status": "DDL_MATCH_MDF_RECONCILIATION_PENDING"
     },
     {
       "id": "ENG-002",
       "area": "schema-contract",
-      "scenario": "Compare engine CartelasAux(Cd_SessaoJogo,Cd_Cartela) with dbBingo CartelasAUX 25-column table.",
-      "expected": "Treat as different contracts; do not map by name/case.",
-      "status": "BLOCKED_SCHEMA_MISMATCH"
+      "scenario": "Compare engine CartelasAux(Cd_SessaoJogo,Cd_Cartela) with both supplied schemas.",
+      "expected": "dvVideoBingo.sql contains the two-column staging contract; dbBingo CartelasAUX is a distinct 25-column card structure.",
+      "status": "RESOLVED_BY_DATABASE_SEPARATION"
     },
     {
       "id": "ENG-003",
       "area": "missing-dependencies",
       "scenario": "Recover definitions for Bolas, JogoBolaExtra, JogoPremiacaoAux and MaquinaPadrao.",
-      "expected": "Definitions and relevant data must be obtained from the correct VideoBingo database; no synthetic schema replacement.",
-      "status": "BLOCKED_SCHEMA_MISSING"
+      "expected": "All four definitions are present in dvVideoBingo.sql; read live metadata and obtain MaquinaPadrao reference rows before prize equivalence.",
+      "status": "DDL_FOUND_REFERENCE_DATA_PENDING"
     },
     {
       "id": "ENG-004",
