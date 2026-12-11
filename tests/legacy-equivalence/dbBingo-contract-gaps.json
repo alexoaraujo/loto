@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NOT_EXECUTED",
+  "scope": "dbBingo.sql vs legacy ASP consumer contract",
+  "cases": [
+    {
+      "id": "DB-001",
+      "area": "ddl-completeness",
+      "scenario": "Compare live object inventory to schema-only DDL.",
+      "expected": "177 user tables expected only if the live copy is the same schema/version; classify any additional/missing object.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "DB-002",
+      "area": "identity-generation",
+      "scenario": "Inspect TransFinan.Cd_Transacao identity/default/index metadata.",
+      "expected": "Determine how NOT NULL Cd_Transacao is generated when ASP INSERT omits it; no assumptions.",
+      "status": "BLOCKED_LIVE_METADATA"
+    },
+    {
+      "id": "DB-003",
+      "area": "transfer-dependency",
+      "scenario": "Check whether sp_Transferencia exists in the actual selected database.",
+      "expected": "Confirm absent/present and database scope; do not create a substitute.",
+      "status": "BLOCKED_LIVE_METADATA"
+    },
+    {
+      "id": "DB-004",
+      "area": "date-dependency",
+      "scenario": "Check whether dbo.f_retornadata exists in the actual VideoBingo target database.",
+      "expected": "Confirm absent/present and database scope; do not create a substitute.",
+      "status": "BLOCKED_LIVE_METADATA"
+    },
+    {
+      "id": "DB-005",
+      "area": "boleto-uniqueness",
+      "scenario": "Inspect all indexes involving BoletoWeb.ID_Boleto.",
+      "expected": "Confirm whether uniqueness is enforced in the live DB; if absent, run duplicate check on isolated copy before proposing a constraint.",
+      "status": "BLOCKED_LIVE_METADATA"
+    },
+    {
+      "id": "DB-006",
+      "area": "ledger-consistency",
+      "scenario": "On anonymized/isolated copy, reconcile ContaCorrente movements against ContaCorrenteSaldo.",
+      "expected": "No missing movement references; saldo anterior/atual follows the historical ordering and C/D semantics.",
+      "status": "BLOCKED_DATA_COPY"
+    },
+    {
+      "id": "DB-007",
+      "area": "prize-ledger",
+      "scenario": "On anonymized/isolated copy, reconcile ContaPremiacao and ContaPremiacaoSaldo.",
+      "expected": "Opening + movements = closing balance with exact historical precision and status semantics.",
+      "status": "BLOCKED_DATA_COPY"
+    },
+    {
+      "id": "DB-008",
+      "area": "cross-database",
+      "scenario": "Compare dbBINGO and dbVIDEOBINGO object/column inventories.",
+      "expected": "Document the actual shared and distinct tables; no automatic schema union.",
+      "status": "BLOCKED_LIVE_METADATA"
+    }
+  ]
+}
