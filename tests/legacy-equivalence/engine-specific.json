@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "execution_policy": "synthetic-only; isolated legacy reference; no production; no real payments",
+  "status": "PREPARED_NOT_EXECUTED",
+  "scenarios": [
+    {
+      "id": "E-013",
+      "area": "bingo-card-schema",
+      "scenario": "Reconciliar Cartelas.Bola16 com o renderer e JogoCartela.Bola01..Bola15.",
+      "expected": "Determinar com evidência se Bola16 é legado, reserva ou dado funcional; nunca assumir 16 números na cartela.",
+      "status": "BLOCKED_ENGINE_AND_SQL"
+    },
+    {
+      "id": "E-014",
+      "area": "video-draw-schema",
+      "scenario": "Identificar o produto que usa JogoSorteio.BolaSorteada01..30 e comparar com o motor VideoBingo.",
+      "expected": "Documentar universo e número máximo de bolas por jogo; não reutilizar regra de 90 bolas sem evidência.",
+      "status": "BLOCKED_ENGINE_AND_SQL"
+    },
+    {
+      "id": "E-015",
+      "area": "round-state",
+      "scenario": "Comparar transições de StatusRodada e os valores 10, 11, 254 e 255.",
+      "expected": "10=linha, 11=bingo, 254=cancelada, 255=encerrada; demais estados documentados por procedure/configuração.",
+      "status": "BLOCKED_PROCEDURES"
+    },
+    {
+      "id": "E-016",
+      "area": "top-bola",
+      "scenario": "Apurar Top Bola diário entre rodadas encerradas com ganhador Bingo.",
+      "expected": "Vencedor corresponde ao menor Qt_BolasBingo elegível; empate e múltiplos colocados reproduzem o legado.",
+      "status": "BLOCKED_PROCEDURES_AND_FIXTURES"
+    },
+    {
+      "id": "E-017",
+      "area": "pending-session",
+      "scenario": "Recuperar sessão pendente com token válido, inválido e expirado.",
+      "expected": "Apenas sessão e token correspondentes podem ser retomados; sem aposta ou crédito duplicado.",
+      "status": "BLOCKED_ENGINE"
+    },
+    {
+      "id": "E-018",
+      "area": "manual-automatic",
+      "scenario": "Comparar EfetivarJogada com fl_Automatico verdadeiro e falso em SuperBingo/CrazyBingo.",
+      "expected": "Diferenças de comportamento explícitas, sem alterar saldo ou resultado fora da regra aprovada.",
+      "status": "BLOCKED_ENGINE"
+    }
+  ]
+}
