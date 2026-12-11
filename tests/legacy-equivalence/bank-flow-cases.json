@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NOT_EXECUTED",
+  "policy": "synthetic-only; no bank endpoints; no production; no real payment",
+  "cases": [
+    {
+      "id": "BANK-001",
+      "area": "ownership",
+      "scenario": "Player A submits Player B's CdTransacao to boleto generation.",
+      "expected": "Reject; no BoletoWeb row and no information disclosure.",
+      "status": "BLOCKED_COM_CONTRACT"
+    },
+    {
+      "id": "BANK-002",
+      "area": "amount",
+      "scenario": "Submit an amount different from the amount stored for the transaction.",
+      "expected": "Reject before generating barcode or persisting boleto.",
+      "status": "BLOCKED_TRANSACTION_MODEL"
+    },
+    {
+      "id": "BANK-003",
+      "area": "idempotency",
+      "scenario": "Submit the same boleto request twice sequentially and concurrently.",
+      "expected": "Exactly one BoletoWeb record and one stable boleto identity.",
+      "status": "BLOCKED_LIVE_INDEX_METADATA"
+    },
+    {
+      "id": "BANK-004",
+      "area": "sql-injection",
+      "scenario": "Submit quotes/control characters in Sacado, address, amount and transaction identifier.",
+      "expected": "Treat all values as typed parameters; no SQL structure changes.",
+      "status": "PREPARED_SOURCE_FINDING"
+    },
+    {
+      "id": "BANK-005",
+      "area": "barcode-hsbc",
+      "scenario": "Compare HSBC barcode and nosso-número output with historical bank-issued vectors.",
+      "expected": "Exact 44-digit barcode and check digits match the bank vectors.",
+      "status": "BLOCKED_BANK_TEST_VECTORS"
+    },
+    {
+      "id": "BANK-006",
+      "area": "barcode-nossacaixa",
+      "scenario": "Compare Nossa Caixa barcode and nosso-número output with historical bank-issued vectors, including due-date boundaries.",
+      "expected": "Exact output match; explicit due-date parameter has no behavior change.",
+      "status": "BLOCKED_BANK_TEST_VECTORS"
+    },
+    {
+      "id": "BANK-007",
+      "area": "webclass-authz",
+      "scenario": "Request BoletoWeb.ASP for an unknown ID and another player's boleto.",
+      "expected": "Deny unauthorized access at WebClass/COM layer; no sensitive boleto details.",
+      "status": "BLOCKED_COM_SOURCE"
+    },
+    {
+      "id": "BANK-008",
+      "area": "return",
+      "scenario": "Replay an identical bank confirmation event twice.",
+      "expected": "One state transition and one credit only.",
+      "status": "BLOCKED_CALLBACK_CONTRACT"
+    },
+    {
+      "id": "BANK-009",
+      "area": "connection-routing",
+      "scenario": "Verify the intended database target for VideoBingo BoletoWeb persistence.",
+      "expected": "One documented persistence target; no accidental switch overwrite.",
+      "status": "BLOCKED_DEPLOYMENT_CONFIG"
+    },
+    {
+      "id": "BANK-010",
+      "area": "manual-transfer",
+      "scenario": "Submit a transfer confirmation with wrong amount or order ID.",
+      "expected": "No credit until operator verifies exact order, amount and evidence; all decisions audited.",
+      "status": "BLOCKED_OPERATOR_PROCESS"
+    }
+  ]
+}
