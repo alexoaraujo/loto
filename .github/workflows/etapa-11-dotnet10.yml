@@ -1,0 +1,46 @@
+name: Etapa 11 - .NET 10 SDK smoke test
+
+on:
+  push:
+    branches:
+      - ci/etapa-11-dotnet10
+    paths:
+      - .github/workflows/etapa-11-dotnet10.yml
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  sdk-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - name: Install .NET 10 SDK
+        id: sdk
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Verify SDK, compile and run isolated application
+        shell: bash
+        env:
+          SDK_VERSION: ${{ steps.sdk.outputs.dotnet-version }}
+        run: |
+          set -euo pipefail
+          cd "$(mktemp -d)"
+          [[ "$SDK_VERSION" =~ ^10\.0\.[0-9]+$ ]]
+          dotnet new globaljson --sdk-version "$SDK_VERSION" --roll-forward disable
+          test "$(dotnet --version)" = "$SDK_VERSION"
+          dotnet --info
+          dotnet --list-sdks
+          dotnet --list-runtimes
+          dotnet --list-runtimes | grep -E '^Microsoft\.AspNetCore\.App 10\.0\.'
+          dotnet new console --framework net10.0 --no-restore
+          printf '<configuration><packageSources><clear /></packageSources></configuration>\n' > NuGet.Config
+          printf 'Console.WriteLine("DOTNET10_SMOKE_OK");\n' > Program.cs
+          dotnet restore --configfile NuGet.Config
+          dotnet build --configuration Release --no-restore
+          test "$(dotnet run --configuration Release --no-build)" = DOTNET10_SMOKE_OK
+          echo 'DOTNET10_SMOKE_OK' >> "$GITHUB_STEP_SUMMARY"
