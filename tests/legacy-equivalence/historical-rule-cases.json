@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NOT_EXECUTED",
+  "policy": "synthetic-only; no production balances; historical rules are not current legal advice",
+  "cases": [
+    {
+      "id": "RULE-001",
+      "area": "bingo-cards",
+      "scenario": "Generate a complete Bingo series and compare 24,000 cards.",
+      "expected": "15 distinct numbers per card from 01..90; no duplicate card combinations.",
+      "status": "BLOCKED_REFERENCE_FIXTURE"
+    },
+    {
+      "id": "RULE-002",
+      "area": "bingo-round",
+      "scenario": "Attempt to start a basic round with 1 player and then 2 players.",
+      "expected": "One player is insufficient; two players satisfy the documented minimum.",
+      "status": "PREPARED_DOC_REFERENCE"
+    },
+    {
+      "id": "RULE-003",
+      "area": "bingo-limits",
+      "scenario": "Purchase 1, 2, 12 and 13 cards in basic vs special rounds.",
+      "expected": "Basic limits follow 2..12 cards; special-round limit comes from configuration.",
+      "status": "BLOCKED_CONFIG_REFERENCE"
+    },
+    {
+      "id": "RULE-004",
+      "area": "bingo-accumulated",
+      "scenario": "Complete Bingo at balls 40 and 41.",
+      "expected": "Accumulated eligibility changes at the documented 40-ball boundary.",
+      "status": "BLOCKED_ENGINE_REFERENCE"
+    },
+    {
+      "id": "RULE-005",
+      "area": "top-bola",
+      "scenario": "Create synthetic completed rounds with different Qt_BolasBingo and ties on the same date.",
+      "expected": "Select the smallest eligible ball count; divide tie according to the active rule.",
+      "status": "BLOCKED_MISSING_UDF_AND_PRIZE_RULE"
+    },
+    {
+      "id": "RULE-006",
+      "area": "videobingo-bet",
+      "scenario": "Test 1, 2, 60 and 61 credits at R$0.25 per credit.",
+      "expected": "Minimum 2 credits/R$0.50; maximum 60 credits/R$15.00.",
+      "status": "PREPARED_DOC_REFERENCE"
+    },
+    {
+      "id": "RULE-007",
+      "area": "videobingo-accumulated",
+      "scenario": "Compare 3 vs 4 cards, 2 vs 3 credits/card, and balls 38 vs 39.",
+      "expected": "Accumulated eligibility follows the FAQ condition: >=4 cards, >=3 credits/card and Bingo by ball 38.",
+      "status": "BLOCKED_FIXED_PRIZE_TABLE"
+    },
+    {
+      "id": "RULE-008",
+      "area": "withdrawal-conversion",
+      "scenario": "Convert VideoBingo prize amounts R$0.25, R$0.50, R$0.75 and R$1.00.",
+      "expected": "Expose current ASP mismatch: displayed unit R$0.25 but current rounding/validation uses R$0.50.",
+      "status": "PREPARED_STATIC_FINDING"
+    },
+    {
+      "id": "RULE-009",
+      "area": "withdrawal-tax",
+      "scenario": "Test synthetic SaldoLiquido values below, equal to and above requested withdrawal.",
+      "expected": "Reproduce legacy ASP formula separately from published 30% blanket wording; do not assume legal validity.",
+      "status": "PREPARED_STATIC_FORMULA"
+    },
+    {
+      "id": "RULE-010",
+      "area": "client-tampering",
+      "scenario": "Alter hidden txtSacar and txtImposto before effective withdrawal request.",
+      "expected": "COM must recompute/validate amount, tax, player ownership and balance; reject tampering.",
+      "status": "BLOCKED_COM_CONTRACT"
+    },
+    {
+      "id": "RULE-011",
+      "area": "bonus-ledger",
+      "scenario": "Attempt to withdraw promotional credits or include bonus cards in prize pool.",
+      "expected": "Reject cash redemption and exclude bonus cards from prize sharing per historical terms.",
+      "status": "BLOCKED_BONUS_LEDGER"
+    },
+    {
+      "id": "RULE-012",
+      "area": "allocation",
+      "scenario": "Run the competing historical prize-share models against the same synthetic gross revenue.",
+      "expected": "Report each model independently; no canonical model selected until dated deployment evidence is found.",
+      "status": "BLOCKED_RULE_CONFLICT"
+    },
+    {
+      "id": "RULE-013",
+      "area": "payout-sla",
+      "scenario": "Compare requests before/after midnight and weekend dates.",
+      "expected": "Record the differing historical SLA descriptions; do not assert one as canonical.",
+      "status": "BLOCKED_OPERATOR_REFERENCE"
+    },
+    {
+      "id": "RULE-014",
+      "area": "cross-game-conversion",
+      "scenario": "Convert Bingo card balance to VideoBingo credits and back.",
+      "expected": "Exact original conversion ratio and rounding are recovered before migration.",
+      "status": "BLOCKED_COM_AND_LEDGER"
+    }
+  ]
+}
