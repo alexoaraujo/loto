@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "status": "PASS_STATIC_SOURCE_ASSERTIONS_NOT_RUNTIME",
+  "baseline": "d994f92119cf7caa7dd91dc8c374771aeb25dbd2",
+  "assertions": [
+    "Bingo conversion rounding uses half-unit steps",
+    "VideoBingo conversion rounding uses half-unit steps",
+    "VideoBingo UI text says R$0.25 minimum",
+    "VideoBingo code rejects values below R$0.50",
+    "Bingo effective endpoint reads posted txtImposto",
+    "VideoBingo effective endpoint reads posted txtImposto",
+    "Bingo effective endpoint delegates to COM Sacar without visible local tax recomputation",
+    "VideoBingo effective endpoint delegates to COM Sacar without visible local tax recomputation",
+    "TopBola calls dbo.f_RetornaData",
+    "Bingo transfer page references sp_Transferencia",
+    "VideoBingo purchase assigns objLogin.Cd_Jogador to TransFinan",
+    "VideoBingo purchase also reads objLoginVBGO.Cd_Jogador",
+    "objLogin_v2.asp may set objLoginVBGO to Nothing",
+    "objLogin_v2.asp calls objLoginVBGO.AtualizaCreditos without visible guard"
+  ],
+  "synthetic_models": {
+    "tax_formula": [
+      {
+        "saldo_liquido": "0.00",
+        "withdrawal": "10.00",
+        "expected_tax": "3.00"
+      },
+      {
+        "saldo_liquido": "5.00",
+        "withdrawal": "10.00",
+        "expected_tax": "1.50"
+      },
+      {
+        "saldo_liquido": "10.00",
+        "withdrawal": "10.00",
+        "expected_tax": "0.00"
+      },
+      {
+        "saldo_liquido": "15.00",
+        "withdrawal": "10.00",
+        "expected_tax": "0.00"
+      }
+    ],
+    "video_bingo_half_unit_rounding": [
+      {
+        "input": "0.25",
+        "output": "0.00"
+      },
+      {
+        "input": "0.50",
+        "output": "0.50"
+      },
+      {
+        "input": "0.75",
+        "output": "0.50"
+      },
+      {
+        "input": "1.25",
+        "output": "1.00"
+      },
+      {
+        "input": "1.75",
+        "output": "1.50"
+      }
+    ]
+  },
+  "caveat": "Assertions confirm source text and reconstructed formulas only; they do not validate COM, runtime authorization, live balances or legal tax treatment."
+}
