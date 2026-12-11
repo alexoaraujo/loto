@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "project": "LOTO / lotogames",
+  "base_sha": "d994f92119cf7caa7dd91dc8c374771aeb25dbd2",
+  "branch": "audit/lotogames-static-re-20261210",
+  "execution_policy": "synthetic-data-only; isolated-database; no-real-bank-calls; no-production",
+  "status": "PREPARED_NOT_EXECUTED",
+  "negative": [
+    {
+      "id": "N-001",
+      "area": "session-authz",
+      "scenario": "Finalizar sessão pertencente a outro jogador usando ID conhecido.",
+      "expected": "Negar; nenhuma alteração em saldo, sessão ou ledger.",
+      "source": [
+        "lotogames/maquinaEncerrar.asp",
+        "lotogames/maquinaFinalizar.asp"
+      ],
+      "status": "BLOCKED_COM_CONTRACT"
+    },
+    {
+      "id": "N-002",
+      "area": "session-state",
+      "scenario": "Finalizar duas vezes a mesma sessão já encerrada.",
+      "expected": "Segunda operação idempotente ou rejeitada; nenhum crédito duplicado.",
+      "source": [
+        "lotogames/maquinaFinalizar.asp"
+      ],
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "N-003",
+      "area": "session-input",
+      "scenario": "Enviar OP diferente de 0 ou 1, ID vazio, negativo ou não numérico.",
+      "expected": "Rejeitar antes de chamar o componente de sessão.",
+      "source": [
+        "lotogames/maquinaFinalizar.asp"
+      ],
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "N-004",
+      "area": "wallet",
+      "scenario": "Apostar com saldo insuficiente ou saldo desatualizado.",
+      "expected": "Rejeitar atomicamente; saldo e ledger permanecem inalterados.",
+      "source": [
+        "VideoBingo engine symbols"
+      ],
+      "status": "BLOCKED_SQL_AND_COM"
+    },
+    {
+      "id": "N-005",
+      "area": "purchase",
+      "scenario": "Enviar valor zero, negativo, não numérico, fora da lista ou fora dos limites.",
+      "expected": "Rejeitar; nenhum pedido ou crédito criado.",
+      "source": [
+        "lotogames/comprabgo/compra3_princ.asp",
+        "lotogames/compravbgo/compra3_princ.asp"
+      ],
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "N-006",
+      "area": "purchase",
+      "scenario": "Enviar forma de pagamento inexistente ou incompatível com o fluxo selecionado.",
+      "expected": "Rejeitar; nenhuma transação órfã.",
+      "source": [
+        "lotogames/comprabgo/compra3_princ.asp",
+        "lotogames/compravbgo/compra3_princ.asp"
+      ],
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "N-007",
+      "area": "identity",
+      "scenario": "Usar Cd_Jogador do login Bingo em transação VideoBingo quando os IDs divergirem.",
+      "expected": "Negar ou mapear por identidade canônica; nunca creditar jogador diferente.",
+      "source": [
+        "lotogames/compravbgo/compra3_princ.asp"
+      ],
+      "status": "BLOCKED_IDENTITY_MODEL"
+    },
+    {
+      "id": "N-008",
+      "area": "bank-return",
+      "scenario": "Receber confirmação com valor, moeda, pedido ou beneficiário divergente.",
+      "expected": "Não creditar; registrar rejeição para conciliação.",
+      "source": [
+        "lotogames/boleto/BoletoWeb.dll",
+        "lotogames/comprabgo/pagBoleto_princ.asp"
+      ],
+      "status": "BLOCKED_CALLBACK_CONTRACT"
+    },
+    {
+      "id": "N-009",
+      "area": "bank-return",
+      "scenario": "Reenviar a mesma confirmação bancária ou evento com assinatura inválida.",
+      "expected": "Evento duplicado sem efeito; assinatura inválida rejeitada.",
+      "source": [
+        "BoletoWeb WebClass events"
+      ],
+      "status": "BLOCKED_CALLBACK_CONTRACT"
+    },
+    {
+      "id": "N-010",
+      "area": "cards",
+      "scenario": "Selecionar cartela já reservada, vendida ou pertencente a outro jogador.",
+      "expected": "Negar a seleção; não criar vínculo duplicado.",
+      "source": [
+        "VideoBingo engine symbols",
+        "MDF Cartelas/JogoCartela"
+      ],
+      "status": "BLOCKED_SQL"
+    },
+    {
+      "id": "N-011",
+      "area": "draw",
+      "scenario": "Tentar sortear bola fora de 1..90 ou repetir bola na mesma rodada.",
+      "expected": "Rejeitar ou provar que a repetição é impossível no gerador.",
+      "source": [
+        "Project rules",
+        "VideoBingo engine symbols"
+      ],
+      "status": "BLOCKED_REFERENCE"
+    },
+    {
+      "id": "N-012",
+      "area": "payout",
+      "scenario": "Solicitar saque negativo, zero, acima do saldo ou com conta incompleta.",
+      "expected": "Rejeitar sem debitar saldo; nenhuma ordem de pagamento criada.",
+      "source": [
+        "lotogames/saquebgo",
+        "lotogames/saquevbgo"
+      ],
+      "status": "BLOCKED_COM"
+    },
+    {
+      "id": "N-013",
+      "area": "payout",
+      "scenario": "Tentar conversão de prêmio em crédito com valor não múltiplo da unidade de crédito.",
+      "expected": "Aplicar política de precisão explícita ou rejeitar; nunca arredondar silenciosamente.",
+      "source": [
+        "lotogames/saquevbgo/sacarpremio_conf_princ.asp"
+      ],
+      "status": "BLOCKED_RULES"
+    },
+    {
+      "id": "N-014",
+      "area": "sql-input",
+      "scenario": "Fornecer caracteres de controle e aspas em nome do sacado, valor e forma de pagamento.",
+      "expected": "Dados tratados como parâmetros; nenhum SQL adicional executado.",
+      "source": [
+        "lotogames/comprabgo/pagBoleto_princ.asp",
+        "lotogames/comprabgo/pagTransferencia_princ.asp"
+      ],
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "N-015",
+      "area": "feature-flag",
+      "scenario": "Acessar página com VideoBingo desabilitado antes de qualquer página inicializadora.",
+      "expected": "Resposta controlada; nenhuma chamada em objeto Nothing.",
+      "source": [
+        "lotogames/global.asa",
+        "lotogames/includes/objLogin_v2.asp"
+      ],
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "N-016",
+      "area": "bank",
+      "scenario": "Consultar transação inexistente, expirada ou pertencente a outro jogador.",
+      "expected": "Não revelar dados bancários; retornar erro genérico auditável.",
+      "source": [
+        "lotogames/compravbgo/pagTransferencia_princ.asp"
+      ],
+      "status": "BLOCKED_COM"
+    },
+    {
+      "id": "N-017",
+      "area": "prize",
+      "scenario": "Aplicar regras de prêmio quando documentos e configuração do banco divergem.",
+      "expected": "Bloquear liquidação até regra canônica aprovada.",
+      "source": [
+        "Historical prize documents"
+      ],
+      "status": "BLOCKED_RULE_CONFLICT"
+    },
+    {
+      "id": "N-018",
+      "area": "session",
+      "scenario": "Enviar token de validação ausente, adulterado ou de sessão expirada.",
+      "expected": "Rejeitar sem movimentação financeira.",
+      "source": [
+        "VideoBingo engine symbols"
+      ],
+      "status": "BLOCKED_COM"
+    }
+  ],
+  "concurrency": [
+    {
+      "id": "C-001",
+      "area": "purchase",
+      "scenario": "Duas compras simultâneas do mesmo jogador executam INSERT e leitura de TOP 1.",
+      "expected": "Cada resposta recebe exatamente seu próprio Cd_Transacao.",
+      "source": [
+        "lotogames/comprabgo/compra3_princ.asp"
+      ],
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "C-002",
+      "area": "cards",
+      "scenario": "Dois jogadores tentam reservar a última cartela disponível.",
+      "expected": "Exatamente um vencedor; nenhum vínculo duplicado.",
+      "source": [
+        "MDF Cartelas/JogoCartela",
+        "VideoBingo engine symbols"
+      ],
+      "status": "BLOCKED_SQL"
+    },
+    {
+      "id": "C-003",
+      "area": "wallet",
+      "scenario": "Duas apostas simultâneas consomem o mesmo saldo.",
+      "expected": "Saldo nunca fica negativo; débito serializado ou otimista com conflito.",
+      "source": [
+        "VideoBingo engine symbols"
+      ],
+      "status": "BLOCKED_SQL"
+    },
+    {
+      "id": "C-004",
+      "area": "bank-return",
+      "scenario": "Dois workers processam o mesmo retorno bancário simultaneamente.",
+      "expected": "Um único crédito e um único evento efetivo no ledger.",
+      "source": [
+        "BoletoWeb WebClass events"
+      ],
+      "status": "BLOCKED_CALLBACK_CONTRACT"
+    },
+    {
+      "id": "C-005",
+      "area": "session",
+      "scenario": "Dois pedidos de finalização concorrentes para a mesma sessão.",
+      "expected": "Uma única finalização e um único crédito de saldo residual.",
+      "source": [
+        "lotogames/maquinaEncerrar.asp",
+        "lotogames/maquinaFinalizar.asp"
+      ],
+      "status": "BLOCKED_COM"
+    },
+    {
+      "id": "C-006",
+      "area": "payout",
+      "scenario": "Saque e conversão concorrentes sobre o mesmo saldo de premiação.",
+      "expected": "Operações mutuamente consistentes; nenhuma dupla utilização do saldo.",
+      "source": [
+        "lotogames/saquebgo",
+        "lotogames/saquevbgo"
+      ],
+      "status": "BLOCKED_COM"
+    },
+    {
+      "id": "C-007",
+      "area": "draw",
+      "scenario": "Dois workers tentam sortear ou confirmar a mesma bola.",
+      "expected": "Uma única bola e uma única transição de rodada.",
+      "source": [
+        "VideoBingo engine symbols"
+      ],
+      "status": "BLOCKED_ENGINE"
+    },
+    {
+      "id": "C-008",
+      "area": "prize",
+      "scenario": "Múltiplos ganhadores são liquidados ao mesmo tempo.",
+      "expected": "Rateio determinístico; soma distribuída igual ao prêmio disponível, respeitando arredondamento aprovado.",
+      "source": [
+        "Historical prize documents"
+      ],
+      "status": "BLOCKED_RULE_CONFLICT"
+    },
+    {
+      "id": "C-009",
+      "area": "series",
+      "scenario": "Duas sessões solicitam simultaneamente a próxima série de cartelas.",
+      "expected": "Faixas distintas; sem colisão ou reutilização.",
+      "source": [
+        "MDF Cartelas/JogoCartela"
+      ],
+      "status": "BLOCKED_SQL"
+    },
+    {
+      "id": "C-010",
+      "area": "retry",
+      "scenario": "Cliente repete requisição após timeout sem saber se a primeira concluiu.",
+      "expected": "Chave de idempotência devolve resultado original sem novo efeito.",
+      "source": [
+        "Purchase and payout flows"
+      ],
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "C-011",
+      "area": "ledger",
+      "scenario": "Inserção de movimento e atualização de saldo falham em pontos diferentes.",
+      "expected": "Atomicidade: ambos confirmam ou ambos revertem.",
+      "source": [
+        "Transacoes/Clientes and missing ledger tables"
+      ],
+      "status": "BLOCKED_SQL"
+    }
+  ],
+  "equivalence": [
+    {
+      "id": "E-001",
+      "scenario": "Gerar a série histórica de 24.000 cartelas.",
+      "expected": "24.000 cartelas únicas, 15 números válidos por cartela, sem duplicidade de combinação.",
+      "source": "Projeto de Jogos Online / Especificação Bingo",
+      "status": "BLOCKED_REFERENCE"
+    },
+    {
+      "id": "E-002",
+      "scenario": "Executar sorteio completo com universo de 90 bolas.",
+      "expected": "Cada bola no intervalo 1..90, sem reposição na mesma rodada; sequência reproduzível por seed de teste.",
+      "source": "FAQ e especificação",
+      "status": "BLOCKED_ENGINE"
+    },
+    {
+      "id": "E-003",
+      "scenario": "Validar mínimo de participantes no Bingo.",
+      "expected": "Não iniciar rodada com menos de dois jogadores, conforme FAQ histórica.",
+      "source": "Duvidas do Site",
+      "status": "BLOCKED_RULE_CONFIRMATION"
+    },
+    {
+      "id": "E-004",
+      "scenario": "Validar compra e limite de cartelas Bingo básico.",
+      "expected": "R$0,50 por cartela e limite histórico de até 12 por jogador/rodada, salvo configuração especial.",
+      "source": "Duvidas do Site",
+      "status": "BLOCKED_RULE_CONFIRMATION"
+    },
+    {
+      "id": "E-005",
+      "scenario": "Validar créditos e aposta VideoBingo.",
+      "expected": "R$0,25 por crédito; aposta histórica entre R$0,50 e R$15,00; 2 a 4 cartelas conforme especificação.",
+      "source": "Duvidas do Site / Especificação Bingo",
+      "status": "BLOCKED_RULE_CONFIRMATION"
+    },
+    {
+      "id": "E-006",
+      "scenario": "Comparar saldo inicial/final e conversão entre Bingo e VideoBingo.",
+      "expected": "Equivalência exata, sem perda ou criação de valor; taxa e arredondamento recuperados do legado.",
+      "source": "FAQ / COM / SQL",
+      "status": "BLOCKED_SQL_AND_COM"
+    },
+    {
+      "id": "E-007",
+      "scenario": "Comparar apuração de prêmios, quadra/linha/bingo/acumulado e múltiplos ganhadores.",
+      "expected": "Mesmo vencedor, montante e rateio do legado para entradas idênticas.",
+      "source": "Da premiação do jogo de Bingo",
+      "status": "BLOCKED_RULE_CONFLICT"
+    },
+    {
+      "id": "E-008",
+      "scenario": "Comparar regra de acumulado após 40 bolas e prêmio Top Bola.",
+      "expected": "Mesmo gatilho e resultado do legado.",
+      "source": "Da premiação do jogo de Bingo",
+      "status": "BLOCKED_RULE_CONFLICT"
+    },
+    {
+      "id": "E-009",
+      "scenario": "Comparar cálculo de imposto e saldo líquido.",
+      "expected": "Mesma regra histórica em ambiente de teste; validação jurídica atual separada.",
+      "source": "FAQ / CalcularIR",
+      "status": "BLOCKED_LEGAL_AND_RULE_CONFIRMATION"
+    },
+    {
+      "id": "E-010",
+      "scenario": "Comparar conversão e finalização de sessão VideoBingo.",
+      "expected": "Operação 0 converte saldo residual em créditos; operação 1 adiciona ao saldo de premiação, se confirmado pelo legado.",
+      "source": "maquinaEncerrar.asp / maquinaFinalizar.asp",
+      "status": "BLOCKED_COM"
+    },
+    {
+      "id": "E-011",
+      "scenario": "Comparar ciclo de compra, retorno bancário e liberação.",
+      "expected": "Nenhum crédito antes da confirmação; confirmação única libera exatamente o valor esperado.",
+      "source": "FAQ / páginas de compra / BoletoWeb",
+      "status": "BLOCKED_CALLBACK_CONTRACT"
+    },
+    {
+      "id": "E-012",
+      "scenario": "Comparar estados de rodada e sessão.",
+      "expected": "Mesmas transições, datas, contadores, resultados e motivos de encerramento.",
+      "source": "BingoNet / VideoBingo / SQL",
+      "status": "BLOCKED_SQL_AND_ENGINE"
+    }
+  ]
+}
