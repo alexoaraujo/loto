@@ -56,8 +56,8 @@
       "id": "DB-008",
       "area": "cross-database",
       "scenario": "Compare dbBINGO and dbVIDEOBINGO object/column inventories.",
-      "expected": "Document the actual shared and distinct tables; no automatic schema union.",
-      "status": "BLOCKED_LIVE_METADATA"
+      "expected": "Static comparison of dbBingo.sql and dvVideoBingo.sql is complete: 61 shared table names, 51 structurally identical, 9 semantic differences and 1 case-only difference. Live catalogs still require readback.",
+      "status": "STATIC_DDL_COMPARISON_COMPLETE_LIVE_READBACK_PENDING"
     }
   ]
 }
