@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NOT_EXECUTED",
+  "scope": "Cross-database Bingo vs VideoBingo DDL and ASP/COM contracts",
+  "policy": "Run only on isolated copies; no production writes; preserve separate units and ledgers.",
+  "cases": [
+    {
+      "id": "XDB-001",
+      "area": "database-identity",
+      "scenario": "Confirm DB_NAME() and sysfiles for each isolated copy against the DDL exports and historical connection targets.",
+      "expected": "Bingo and VideoBingo database identities are proven independently; no schema is selected by filename alone.",
+      "status": "BLOCKED_LIVE_METADATA"
+    },
+    {
+      "id": "XDB-002",
+      "area": "schema-shape",
+      "scenario": "Compare live VideoBingo CartelasAux and JogoSorteio columns with the row-oriented engine contract.",
+      "expected": "CartelasAux has Cd_SessaoJogo/Cd_Cartela and JogoSorteio has Cd_Sorteio/Cd_Jogo/Ordem/BolaSorteada.",
+      "status": "DDL_MATCH_LIVE_READBACK_PENDING"
+    },
+    {
+      "id": "XDB-003",
+      "area": "transaction-id",
+      "scenario": "Determine how TransFinan.Cd_Transacao is generated in both databases.",
+      "expected": "Live metadata and COM/source prove one atomic generation mechanism; no MAX+1 or unverified default is assumed.",
+      "status": "DDL_CONTRADICTION_LIVE_AND_COM_PENDING"
+    },
+    {
+      "id": "XDB-004",
+      "area": "player-identity",
+      "scenario": "Trace objLogin and objLoginVBGO identifiers through VideoBingo.TransFinan.Gerar and boleto persistence.",
+      "expected": "Transaction owner equals the authenticated VideoBingo player; cross-domain IDs cannot be substituted.",
+      "status": "BLOCKED_COM_IMPLEMENTATION"
+    },
+    {
+      "id": "XDB-005",
+      "area": "ledger-separation",
+      "scenario": "Reconcile Bingo cartela movements and VideoBingo credit movements independently.",
+      "expected": "Qt_Cartelas/Qt_Cartela remain separate from Qt_Credito; no implicit unit conversion or cross-ledger posting.",
+      "status": "BLOCKED_ANONYMIZED_DATA"
+    },
+    {
+      "id": "XDB-006",
+      "area": "boleto-routing",
+      "scenario": "Identify the effective Application(ConnectionString) target in the VideoBingo boleto route and verify ID_Boleto uniqueness in both databases.",
+      "expected": "Persistence target and unique enforcement are proven; check-then-insert cannot create duplicates under concurrency.",
+      "status": "BLOCKED_LIVE_CONFIG_AND_INDEX_READBACK"
+    },
+    {
+      "id": "XDB-007",
+      "area": "prize-patterns",
+      "scenario": "Recover MaquinaPadrao rows and compare bitmask prize-pattern evaluation against reference cases.",
+      "expected": "Each Padrao maps to the same prize, cartela and payout as the historical engine.",
+      "status": "BLOCKED_REFERENCE_DATA"
+    },
+    {
+      "id": "XDB-008",
+      "area": "missing-objects",
+      "scenario": "Resolve dbo.f_RetornaData and sp_Transferencia references without synthesizing replacements.",
+      "expected": "Object presence, database scope and exact historical semantics are established.",
+      "status": "BLOCKED_OBJECT_SOURCE"
+    },
+    {
+      "id": "XDB-009",
+      "area": "schema-version",
+      "scenario": "Compare the uploaded MDF catalog with dvVideoBingo.sql and the exact engine build.",
+      "expected": "MDF and DLL are tied to the same schema version by matching columns, metadata and binary lineage.",
+      "status": "BLOCKED_MDF_READBACK"
+    },
+    {
+      "id": "XDB-010",
+      "area": "migration",
+      "scenario": "Build separate PostgreSQL mappings for Bingo and VideoBingo after all prior contracts pass.",
+      "expected": "No schema union; money, cartela and credit units remain explicit; all migrations have reversible reconciliation.",
+      "status": "HOLD"
+    }
+  ]
+}
