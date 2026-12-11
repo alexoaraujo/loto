@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NOT_EXECUTED",
+  "policy": "static-only until matching schema/source is recovered; synthetic data; no production",
+  "cases": [
+    {
+      "id": "ENG-001",
+      "area": "schema-contract",
+      "scenario": "Compare MDF JogoSorteio layout with DLL row-oriented query contract.",
+      "expected": "Do not certify compatibility until Cd_Jogo, BolaSorteada and Ordem are present or the exact DLL version is matched to another schema.",
+      "status": "BLOCKED_SCHEMA_MISMATCH"
+    },
+    {
+      "id": "ENG-002",
+      "area": "schema-contract",
+      "scenario": "Compare engine CartelasAux(Cd_SessaoJogo,Cd_Cartela) with dbBingo CartelasAUX 25-column table.",
+      "expected": "Treat as different contracts; do not map by name/case.",
+      "status": "BLOCKED_SCHEMA_MISMATCH"
+    },
+    {
+      "id": "ENG-003",
+      "area": "missing-dependencies",
+      "scenario": "Recover definitions for Bolas, JogoBolaExtra, JogoPremiacaoAux and MaquinaPadrao.",
+      "expected": "Definitions and relevant data must be obtained from the correct VideoBingo database; no synthetic schema replacement.",
+      "status": "BLOCKED_SCHEMA_MISSING"
+    },
+    {
+      "id": "ENG-004",
+      "area": "prize-pattern",
+      "scenario": "Evaluate MaquinaPadrao bitmask condition (Sorteado & Padrao = Padrao) against known synthetic pattern fixtures.",
+      "expected": "Every named award pattern maps to the same cartela and prize as the reference engine.",
+      "status": "BLOCKED_MAQUINAPADRAO_DATA"
+    },
+    {
+      "id": "ENG-005",
+      "area": "card-equivalence",
+      "scenario": "Compare Cartelas.Bola01..Bola16 with JogoCartela.Bola01..Bola15 copied by DLL SQL.",
+      "expected": "Gameplay snapshot contains the same 15 numbers; explain Bola16 separately without treating it as playable.",
+      "status": "PREPARED_REFERENCE_SQL"
+    },
+    {
+      "id": "ENG-006",
+      "area": "engine-variants",
+      "scenario": "Compare VideoBingo, SuperBingo and CrazyBingo SQL strings and behavior separately.",
+      "expected": "Version-specific contracts retained; ball-extra and draw-selection behavior not merged without evidence.",
+      "status": "BLOCKED_RUNTIME_REFERENCE"
+    },
+    {
+      "id": "ENG-007",
+      "area": "pdb-lineage",
+      "scenario": "Match PDB GUID/age to each DLL CodeView record.",
+      "expected": "Only use symbols from a PDB with matching GUID and age; main VideoBingo.dll currently has no PDB in archive.",
+      "status": "BLOCKED_MATCHING_PDB"
+    },
+    {
+      "id": "ENG-008",
+      "area": "secrets",
+      "scenario": "Inventory binaries with embedded SQL connection credentials and rotate if still valid.",
+      "expected": "No secret values enter reports; deployment credentials replaced and least privilege verified.",
+      "status": "SECURITY_ACTION_REQUIRED"
+    },
+    {
+      "id": "ENG-009",
+      "area": "boleto-com",
+      "scenario": "Identify active COM registration path and exact BoletoWeb.dll hash.",
+      "expected": "Deployment hash matches the registered DLL; do not select root or dll-folder copy by filename alone.",
+      "status": "BLOCKED_ACTIVE_REGISTRATION"
+    },
+    {
+      "id": "ENG-010",
+      "area": "session-concurrency",
+      "scenario": "Run simultaneous synthetic session finalization, extra-ball processing and retry.",
+      "expected": "One finalization/effect per session state; no duplicate balance credit/debit.",
+      "status": "BLOCKED_TRANSACTION_BOUNDARIES"
+    },
+    {
+      "id": "ENG-011",
+      "area": "draw-concurrency",
+      "scenario": "Run concurrent draw requests against one synthetic session.",
+      "expected": "One ordered ball per transition, no duplicates, persisted sequence matches reference.",
+      "status": "BLOCKED_SCHEMA_AND_ENGINE"
+    },
+    {
+      "id": "ENG-012",
+      "area": "payout-equivalence",
+      "scenario": "Compare prize credit/debit and SaldoPremio for identical synthetic games.",
+      "expected": "Exact parity with reference engine including money/credit units and rounding.",
+      "status": "BLOCKED_RULES_AND_REFERENCE"
+    }
+  ]
+}
