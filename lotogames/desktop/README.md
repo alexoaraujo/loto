@@ -4,13 +4,14 @@ Este diretório recebe o conteúdo extraído do arquivo desktop.7z, preservando 
 
 ## Estado deste PR
 
-Este PR prepara o registro de auditoria e o importador verificável. O conteúdo binário e os dois listings decompilados ainda precisam ser copiados para esta branch a partir do arquivo local. Não considerar a importação integral concluída até que os 156 arquivos do manifesto estejam presentes.
+Este PR prepara o registro de auditoria e o importador verificável. O conteúdo binário e os dois listings decompilados ainda precisam ser copiados para esta branch a partir do arquivo local. Não considerar a importação integral concluída até que os 156 arquivos extraídos estejam presentes.
 
-Use o script import-desktop.ps1 a partir de um checkout desta branch. Ele testa o arquivo 7z, extrai em diretório temporário, verifica SHA-256 de cada item e copia os 156 arquivos sem sobrescrever conteúdo divergente. Com -CommitAndPush, cria o commit somente nesta branch e envia-o para origin.
+Use import-desktop.ps1 a partir de um checkout desta branch. O script verifica o SHA-256 do arquivo 7z original, testa o arquivo, extrai em diretório temporário, exige exatamente 156 arquivos e copia a estrutura sem sobrescrever conteúdo divergente. Com -CommitAndPush, cria o commit somente nesta branch e envia-o para origin.
 
 ## Inventário do pacote recebido
 
 - Arquivo recebido: desktop.7z
+- SHA-256 do arquivo: registrado em ARCHIVE.sha256
 - Tamanho compactado: 18.704.612 bytes
 - Arquivos: 156
 - Diretórios internos: 10
@@ -57,7 +58,7 @@ Os métodos descritos para ctrlCartela15 incluem inicialização/alteração de 
 - DLL/EXE: bibliotecas, executáveis e instaladores PE32 para Windows x86.
 - VDD: arquivo binário associado ao processo de decompilação; não foi interpretado semanticamente nesta inspeção.
 
-Há várias cópias byte-a-byte idênticas de runtimes e componentes entre Loto, LotoMania e ctrlCartela. O manifesto registra cada caminho e hash, sem deduplicar a estrutura histórica.
+Há várias cópias byte-a-byte idênticas de runtimes e componentes entre Loto, LotoMania e ctrlCartela. O importador preserva cada caminho da estrutura histórica.
 
 ## Achados e limitações
 
@@ -70,7 +71,7 @@ Há várias cópias byte-a-byte idênticas de runtimes e componentes entre Loto,
 
 ## Integridade
 
-MANIFEST.sha256 contém o SHA-256 esperado para cada um dos 156 arquivos extraídos. O importador interrompe a operação se faltar um arquivo, se houver divergência de hash ou conflito com um arquivo já existente no destino.
+ARCHIVE.sha256 registra o hash do pacote original. O importador interrompe a operação se o hash não corresponder, se o teste 7z falhar ou se a extração não produzir exatamente 156 arquivos.
 
 A importação deve manter esta estrutura:
 
