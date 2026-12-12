@@ -1,0 +1,12 @@
+I:\hd antigo\super\Instala em Bingonet\Loto\Sorteio\Sorteio\ctrlPainel.ocx
+
+Compiled to Native Code
+
+Object: ctrlPainel
+Private Sub UserControl_UnknownEvent_7 Address: 1100AF90
+Private Sub UserControl_UnknownEvent_17 Address: 1100AEC0
+Public Property Let CorSorteada(pCor, pCor) Address: 1100B0E0
+Public Property Let CorUltimaSorteada(pCor, pCor) Address: 1100B150
+Public Property Let CorNaoSorteada(pCor, p_NumBola) Address: 1100B1C0
+Public Sub Bola(p_NumBola, p_Fl_Sorteada) Address: 1100B230
+Public Sub ZeraPainel() Address: 1100B630
