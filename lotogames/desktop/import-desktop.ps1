@@ -8,29 +8,42 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $ExpectedBranch = 'import/desktop-legacy-20261212'
+$ExpectedFiles = 156
 $TargetRoot = $PSScriptRoot
 $RepoRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..')).Path
-$ManifestPath = Join-Path $PSScriptRoot 'MANIFEST.sha256'
+$ArchiveHashPath = Join-Path $PSScriptRoot 'ARCHIVE.sha256'
 
 if (-not (Test-Path -LiteralPath $ArchivePath -PathType Leaf)) {
     throw "Arquivo não encontrado: $ArchivePath"
 }
 $ArchivePath = (Resolve-Path -LiteralPath $ArchivePath).Path
 
-if (-not (Test-Path -LiteralPath $ManifestPath -PathType Leaf)) {
-    throw "Manifesto não encontrado: $ManifestPath"
+if (-not (Test-Path -LiteralPath $ArchiveHashPath -PathType Leaf)) {
+    throw "Registro de hash não encontrado: $ArchiveHashPath"
+}
+$hashRecord = (Get-Content -LiteralPath $ArchiveHashPath -Encoding ASCII | Select-Object -First 1)
+if ($hashRecord -notmatch '^([0-9a-fA-F]{64})  desktop\.7z$') {
+    throw 'Formato inválido em ARCHIVE.sha256.'
+}
+$ExpectedArchiveHash = $Matches[1].ToLowerInvariant()
+$ActualArchiveHash = (Get-FileHash -LiteralPath $ArchivePath -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($ActualArchiveHash -ne $ExpectedArchiveHash) {
+    throw "SHA-256 do arquivo 7z não confere. Esperado=$ExpectedArchiveHash Obtido=$ActualArchiveHash"
 }
 
 $sevenZipCommand = Get-Command '7z.exe' -ErrorAction SilentlyContinue
 if ($sevenZipCommand) {
     $SevenZip = $sevenZipCommand.Source
 } else {
+    $candidates = @()
+    if ($env:ProgramFiles) {
+        $candidates += Join-Path $env:ProgramFiles '7-Zip\7z.exe'
+    }
     $programFilesX86 = [Environment]::GetEnvironmentVariable('ProgramFiles(x86)')
-    $candidates = @(
-        (Join-Path $env:ProgramFiles '7-Zip\7z.exe'),
-        (Join-Path $programFilesX86 '7-Zip\7z.exe')
-    )
-    $SevenZip = $candidates | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Leaf) } | Select-Object -First 1
+    if ($programFilesX86) {
+        $candidates += Join-Path $programFilesX86 '7-Zip\7z.exe'
+    }
+    $SevenZip = $candidates | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
 }
 if (-not $SevenZip) {
     throw '7-Zip não encontrado. Instale o 7-Zip ou adicione 7z.exe ao PATH.'
@@ -52,32 +65,21 @@ try {
         throw "7-Zip retornou código $LASTEXITCODE durante a extração."
     }
 
-    $manifestLines = Get-Content -LiteralPath $ManifestPath -Encoding ASCII
-    $expectedCount = 0
+    $sourceFiles = @(Get-ChildItem -LiteralPath $TempRoot -Recurse -File)
+    if ($sourceFiles.Count -ne $ExpectedFiles) {
+        throw "Contagem inesperada: encontrados $($sourceFiles.Count), esperado $ExpectedFiles."
+    }
 
-    foreach ($line in $manifestLines) {
-        if ([string]::IsNullOrWhiteSpace($line)) { continue }
-        if ($line -notmatch '^([0-9a-fA-F]{64})  (.+)$') {
-            throw "Linha inválida no manifesto: $line"
+    $prefix = $TempRoot.TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
+    foreach ($sourceFile in $sourceFiles) {
+        if (-not $sourceFile.FullName.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) {
+            throw "Arquivo fora do diretório temporário: $($sourceFile.FullName)"
         }
 
-        $expectedHash = $Matches[1].ToLowerInvariant()
-        $relativePath = $Matches[2]
+        $relativePath = $sourceFile.FullName.Substring($prefix.Length).Replace('\', '/')
         $pathParts = $relativePath.Split('/')
-
-        if ($relativePath.StartsWith('/') -or $relativePath.Contains('\') -or
-            ($pathParts -contains '..') -or ($pathParts -contains '.')) {
-            throw "Caminho inseguro no manifesto: $relativePath"
-        }
-
-        $sourcePath = Join-Path $TempRoot ($relativePath.Replace('/', [IO.Path]::DirectorySeparatorChar))
-        if (-not (Test-Path -LiteralPath $sourcePath -PathType Leaf)) {
-            throw "Arquivo ausente no pacote: $relativePath"
-        }
-
-        $actualHash = (Get-FileHash -LiteralPath $sourcePath -Algorithm SHA256).Hash.ToLowerInvariant()
-        if ($actualHash -ne $expectedHash) {
-            throw "SHA-256 divergente: $relativePath"
+        if ($relativePath.StartsWith('/') -or ($pathParts -contains '..') -or ($pathParts -contains '.')) {
+            throw "Caminho inseguro no pacote: $relativePath"
         }
 
         $destinationPath = Join-Path $TargetRoot ($relativePath.Replace('/', [IO.Path]::DirectorySeparatorChar))
@@ -85,23 +87,17 @@ try {
         New-Item -ItemType Directory -Path $destinationDirectory -Force | Out-Null
 
         if (Test-Path -LiteralPath $destinationPath -PathType Leaf) {
-            $existingHash = (Get-FileHash -LiteralPath $destinationPath -Algorithm SHA256).Hash.ToLowerInvariant()
-            if ($existingHash -ne $expectedHash) {
+            $sourceHash = (Get-FileHash -LiteralPath $sourceFile.FullName -Algorithm SHA256).Hash
+            $existingHash = (Get-FileHash -LiteralPath $destinationPath -Algorithm SHA256).Hash
+            if ($existingHash -ne $sourceHash) {
                 throw "Conflito: já existe conteúdo diferente em $destinationPath"
             }
         } else {
-            Copy-Item -LiteralPath $sourcePath -Destination $destinationPath
+            Copy-Item -LiteralPath $sourceFile.FullName -Destination $destinationPath
         }
-
-        $expectedCount++
     }
 
-    $extractedCount = @(Get-ChildItem -LiteralPath $TempRoot -Recurse -File).Count
-    if ($expectedCount -ne 156 -or $extractedCount -ne 156) {
-        throw "Contagem inesperada: manifesto=$expectedCount, extraídos=$extractedCount, esperado=156."
-    }
-
-    Write-Host "PASS: $expectedCount arquivos verificados por SHA-256 e copiados para $TargetRoot"
+    Write-Host "PASS: $ExpectedFiles arquivos extraídos e copiados para $TargetRoot"
 
     if ($CommitAndPush) {
         $currentBranch = (& git -C $RepoRoot branch --show-current).Trim()
